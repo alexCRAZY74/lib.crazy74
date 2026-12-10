@@ -192,9 +192,13 @@
 		return this;
 	};
 
+	LangManager.prototype.Value = function (...args) {
+		if (!args.length) return null;
+    return crazy74.array.get(this.dictionary, args, null);
+  };
+
 	LangManager.prototype.Text = function (...args) {
-		if (!args.length)
-			return '';
+		if (!args.length) return '';
 
 		let keyList = [];
 		let fallback = null;
@@ -662,7 +666,7 @@
 	};
 
 	const crazy74 = global.crazy74 || {};
-	crazy74.version = '1.1.0';
+	crazy74.version = '1.1.1';
 	crazy74.lang = new LangManager();
 	crazy74.number = new NumberManager();
 	crazy74.array = new ArrayVarManager();

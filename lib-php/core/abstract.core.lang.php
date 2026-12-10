@@ -42,8 +42,8 @@ abstract class lang {
     //оставляем пока для совместимости, чтобы не поломалось
     return static::Text(...$args);
   }
-
-  public static function Text(mixed ...$args): string|false {
+  
+  public static function Read(mixed ...$args): mixed {
     if (static::$code === '') {
       static::Init();
     }
@@ -52,7 +52,12 @@ abstract class lang {
       return '';
     }
 
-		$result = \array_var::get($_SESSION, [static::$sessionCacheKey, static::$code, ...$args], false);
+    return \array_var::get($_SESSION, [static::$sessionCacheKey, static::$code, ...$args], false);
+  }
+
+  public static function Text(mixed ...$args): string|false {
+
+    $result = static::Read(...$args);
 
 		if($result === false) {
 			return '[' . implode('::', array_map('strval', $args)) . ']';

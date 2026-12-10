@@ -10,6 +10,9 @@
 /* Переменные datepicker: размеры */
 /* Переменные datepicker: шрифты */
 /* Переменные datepicker: прочее */
+:root {
+  --crazy74-datepicker-fontsize: $datepicker_FontSize; }
+
 .csl74-datepicker, .cls74-datepicker {
   position: absolute;
   z-index: 1050;
@@ -62,7 +65,7 @@
       font-size: 1rem;
       font-weight: normal;
       color: #808080;
-      font-size: calc($datepicker_FontSize * 0.9);
+      font-size: calc(var(--crazy74-datepicker-fontsize) * 0.9);
       text-align: center;
       padding: 0.1rem 0.11rem; }
     .csl74-datepicker .csl74-datepicker-grid .csl74-datepicker-cell, .cls74-datepicker .csl74-datepicker-grid .csl74-datepicker-cell {

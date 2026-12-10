@@ -42,13 +42,17 @@ $datepicker_BlockColumns: 3 !default;
 
 /* Переменные datepicker: шрифты */
 $datepicker_FontSize: $uiFontSize !default;
-$datepicker_SmallFontSize: calc($datepicker_FontSize * 0.9) !default;
+$datepicker_SmallFontSize: calc(var(--crazy74-datepicker-fontsize) * 0.9) !default;
 $datepicker_FontSizeHead: $datepicker_SmallFontSize !default;
 $datepicker_FontSizeAction: $datepicker_SmallFontSize !default;
 $datepicker_FontSizeTime: $datepicker_SmallFontSize !default;
 
 /* Переменные datepicker: прочее */
 $datepicker_MutedOpacity: 0.5 !default;
+
+:root {
+  --crazy74-datepicker-fontsize: $datepicker_FontSize;
+}
 
 .csl74-datepicker, .cls74-datepicker {
 	position: absolute;
