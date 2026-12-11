@@ -17,6 +17,15 @@ abstract class dates {
 		return date('Y-m-d H:i:s', $timestamp !== false ? $timestamp : time());
 	}
 
+	public static function fmtToISOString(int|string|bool|null $dt = false): string {
+		if ($dt === false || $dt === null || $dt === '') {
+			return gmdate('Y-m-d\TH:i:s\Z');
+		}
+
+		$timestamp = is_numeric($dt) ? (int) $dt : strtotime((string) $dt);
+		return gmdate('Y-m-d\TH:i:s\Z', $timestamp !== false ? $timestamp : time());
+	}
+
 	public static function FormatLocale(
 		int|string|null $dt,
 		?string $format = null,
