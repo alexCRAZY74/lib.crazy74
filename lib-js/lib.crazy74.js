@@ -604,15 +604,31 @@
     maxlen = maxlen || 50;
     if (text.length <= maxlen) return text;
 
-    var separator = '… ⋯ …';
+    var separator = '…⋯…';
     var sepLength = separator.length;
     
     if (maxlen <= sepLength) {
         return text.substring(0, maxlen);
     }
 
-    var leftLength = Math.ceil((maxlen - sepLength) * 0.65);
-    var rightLength = maxlen - sepLength - leftLength;
+    var available = maxlen - sepLength;
+    var lastSlash = Math.max(text.lastIndexOf('/'), text.lastIndexOf('\\'));
+    var leftLength, rightLength;
+
+    if (lastSlash !== -1 && lastSlash < text.length - 1) {
+        var fileTailLength = text.length - lastSlash; // вместе со слэшем
+        var minPrefix = Math.min(4, Math.floor(available * 0.2));
+
+        if (fileTailLength <= available - minPrefix) {
+            rightLength = fileTailLength;
+            leftLength = available - rightLength;
+        }
+    }
+
+    if (leftLength === undefined) {
+        leftLength = Math.ceil(available * 0.65);
+        rightLength = available - leftLength;
+    }
 
     var left = text.substring(0, leftLength);
     var right = rightLength > 0 ? text.slice(-rightLength) : '';

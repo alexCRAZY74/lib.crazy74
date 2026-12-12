@@ -28,6 +28,8 @@ $uiControlShadow:       0 8px 24px rgba(0, 0, 0, 0.2) !default;
 	box-shadow: $uiControlShadow;
 	font-size: $uiFontSize;
 	padding: 0;
+  max-height: 100%;
+  overflow-y: auto;
 
 	.csl74-menu-list {
 		list-style: none;
