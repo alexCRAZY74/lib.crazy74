@@ -530,6 +530,8 @@
 		} else {
 			$menu.show();
 		}
+    
+    $menu.maxZIndex();
 
 		if (typeof opts.onOpen === 'function') opts.onOpen($menu, $trigger);
 
