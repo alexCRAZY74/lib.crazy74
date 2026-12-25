@@ -8,6 +8,7 @@ ob_start('ob_gzhandler');
 abstract class App {
 
 	public static bool $debugMode = false;
+	public static bool $needDebug = true;
 	public static string $outMode = 'json';
 	public static string $coreVersion = '0.2 beta';
 	public static string $debugTitle = 'App::flush($result)';
@@ -179,28 +180,30 @@ abstract class App {
 				$result = ['deny' => true];
 			}
 
-			$r = array_merge($_GET, $_POST);
-			unset($r['PHPSESSID'], $r['jNomad_SID'], $r['random'], $r['_ym_uid'], $r['jsongz']);
+      if (static::$needDebug) {
+$r = array_merge($_GET, $_POST);
+        unset($r['PHPSESSID'], $r['jNomad_SID'], $r['random'], $r['_ym_uid'], $r['jsongz']);
 
-			$r['debug'] = 'yes';
-			$r['checksize'] = 'yes';
+        $r['debug'] = 'yes';
+        $r['checksize'] = 'yes';
 
-			$rURL = static::urlProtocol() . ($_SERVER['HTTP_HOST'] ?? '') . ($_SERVER['PHP_SELF'] ?? '') . '?' . http_build_query($r);
+        $rURL = static::urlProtocol() . ($_SERVER['HTTP_HOST'] ?? '') . ($_SERVER['PHP_SELF'] ?? '') . '?' . http_build_query($r);
 
-			if (is_object($result)) {
-				$result->{'$SID'} = session_id();
-				if (!App::$debugMode) {
-					$result->{'debugURL'} = $rURL;
-				}
-			} elseif (is_array($result)) {
-				if (empty($result) || !array_is_list($result)) {
-					$result['$SID'] = session_id();
-					if (!App::$debugMode) {
-						$result['debugURL'] = $rURL;
-					}
-				}
-			}
-
+        if (is_object($result)) {
+          $result->{'$SID'} = session_id();
+          if (!App::$debugMode) {
+            $result->{'debugURL'} = $rURL;
+          }
+        } elseif (is_array($result)) {
+          if (empty($result) || !array_is_list($result)) {
+            $result['$SID'] = session_id();
+            if (!App::$debugMode) {
+              $result['debugURL'] = $rURL;
+            }
+          }
+        }
+      }
+        
 			if (class_exists('\\errors') && \errors::Exists()) {
 				\errors::Result($result);
 			}
