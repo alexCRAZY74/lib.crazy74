@@ -336,6 +336,15 @@ App::ajax();
 * `public static function filter(string|array $key, int $filter = FILTER_DEFAULT, int $options = 0): mixed` — фильтрация значения из `$_REQUEST` с помощью `filter_var()`, используя `array_var::get()` для извлечения исходного значения.
 * `public static function get_bool(string|array $key, int $options = 0): bool` — получение булева значения из `$_REQUEST` с корректной валидацией через `static::filter()` и `FILTER_VALIDATE_BOOLEAN`, возвращая `false` при неудачной фильтрации.
 
+### `\REST\HTTP` (`lib-php/REST/HTTP.php`)
+
+Обёртка над cURL для выполнения HTTP-запросов с поддержкой аутентификации, гибким управлением методами и форматированием данных:
+
+* **Методы запроса (`$Method`):** Поддерживает `METHOD_POST` (`'POST'`, по умолчанию) и `METHOD_GET` (`'GET'`). При `METHOD_GET` выставляет `CURLOPT_HTTPGET` и кодирует аргументы в query-параметры URL. При `METHOD_POST` передаёт данные в теле запроса (в формате JSON при `$postAsJSON = true` или URL-encoded).
+* **Формирование URL (`$CommandType`):** Переключение режима дополнения `$webhookUrl`: `COMMAND_IN_PARAMS` (`default`), `COMMAND_AS_PATH` (`path_ext`) и `COMMAND_AS_JSON_FILE` (`json_ext`).
+* **Авторизация и SSL:** Поддержка Bearer-токена в заголовке `Authorization` (`$token`) и гибкое управление проверкой SSL-сертификата (`$verifySSLCertificate`).
+* **Разбор ответа:** Автоматическое декодирование JSON в ассоциативный массив или возврат ключа `raw` с исходным ответом. Ошибки cURL возвращаются в ключе `error`.
+
 ---
 
 ## Интеграция с AI-провайдерами (`namespace AI`)

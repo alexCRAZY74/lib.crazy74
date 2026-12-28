@@ -11,11 +11,14 @@ class HTTP {
 	public const COMMAND_AS_PATH = 'path_ext';
 	public const COMMAND_AS_JSON_FILE = 'json_ext';
 	public const COMMAND_IN_PARAMS = 'default';
+	public const METHOD_POST = 'POST';
+	public const METHOD_GET = 'GET';
 
 	public ?string $webhookUrl = null;
 	public bool $verifySSLCertificate = false;
 	public bool $postAsJSON = false;
 	public string $CommandType = self::COMMAND_IN_PARAMS;
+	public string $Method = self::METHOD_POST;
 	public ?string $token = null;
 
 	public function request(mixed ...$arguments): ?array {
@@ -55,19 +58,30 @@ class HTTP {
 			console::log('$arguments', $arguments);
 		}
 
-		if (!empty($arguments)) {
-			if ($this->postAsJSON) {
-				$postData = json_encode($arguments[0], JSON_UNESCAPED_UNICODE);
-			} else {
-				$postData = http_build_query($arguments[0]);
+		if (strtoupper($this->Method) === self::METHOD_GET) {
+			curl_setopt($cURL, CURLOPT_HTTPGET, true);
+			if (!empty($arguments)) {
+				$query = is_array($arguments[0]) ? http_build_query($arguments[0]) : (string) $arguments[0];
+				if ($query !== '') {
+					$url .= (str_contains($url, '?') ? '&' : '?') . $query;
+					curl_setopt($cURL, CURLOPT_URL, $url);
+				}
 			}
-
-			if ($debug) {
-				console::text('$postData', $postData);
-			}
-
+		} else {
 			curl_setopt($cURL, CURLOPT_POST, true);
-			curl_setopt($cURL, CURLOPT_POSTFIELDS, $postData);
+			if (!empty($arguments)) {
+				if ($this->postAsJSON) {
+					$postData = json_encode($arguments[0], JSON_UNESCAPED_UNICODE);
+				} else {
+					$postData = is_array($arguments[0]) ? http_build_query($arguments[0]) : (string) $arguments[0];
+				}
+
+				if ($debug) {
+					console::text('$postData', $postData);
+				}
+
+				curl_setopt($cURL, CURLOPT_POSTFIELDS, $postData);
+			}
 		}
 
 		$headers = [];
