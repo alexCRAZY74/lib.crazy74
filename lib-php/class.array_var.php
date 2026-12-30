@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 class array_var {
-	public static function get(mixed $target, string|int|array $key, mixed $default = null): mixed {
+	public static function get(mixed $target, string|int|array|null $key, mixed $default = null): mixed {
 		if (!is_array($target)) {
 			return $default;
 		}
@@ -11,7 +11,7 @@ class array_var {
 				return $default;
 			}
 			$kl = $key;
-			$kf = array_shift($kl);
+			$kf = array_shift($kl) ?? '';
 			if (empty($kl)) {
 				return static::get($target, $kf, $default);
 			}
@@ -20,28 +20,33 @@ class array_var {
 			}
 			return static::get($target[$kf], $kl, $default);
 		}
-		if (!is_string($key) && !is_int($key)) {
+		if ($key === null) {
+			$key = '';
+		} elseif (!is_string($key) && !is_int($key)) {
 			return $default;
 		}
 		return $target[$key] ?? $default;
 	}
 
-	public static function set(mixed &$target, string|int|array $key, mixed $value, string $operand = '='): void {
+	public static function set(mixed &$target, string|int|array|null $key, mixed $value, string $operand = '='): void {
 		if (!is_array($target)) {
 			$target = [];
 		}
 		if (is_array($key)) {
 			if (count($key) === 1) {
-				$key = reset($key);
+				$key = reset($key) ?? '';
 			} else {
 				$kl = $key;
-				$kf = array_shift($kl);
+				$kf = array_shift($kl) ?? '';
 				if (!isset($target[$kf]) || !is_array($target[$kf])) {
 					$target[$kf] = [];
 				}
 				static::set($target[$kf], $kl, $value, $operand);
 				return;
 			}
+		}
+		if ($key === null) {
+			$key = '';
 		}
 		$val = static::get($target, $key);
 		$target[$key] = match ($operand) {
@@ -59,7 +64,7 @@ class array_var {
 		};
 	}
 
-	public static function get_bool(mixed $target, string|int|array $key, bool $default = false): bool {
+	public static function get_bool(mixed $target, string|int|array|null $key, bool $default = false): bool {
 		$value = static::get($target, $key, $default);
 		if (is_bool($value)) {
 			return $value;
@@ -68,7 +73,7 @@ class array_var {
 		return $filtered ?? $default;
 	}
 
-	public static function get_array(mixed $target, string|int|array $key, mixed $default = []): mixed {
+	public static function get_array(mixed $target, string|int|array|null $key, mixed $default = []): mixed {
 		$value = static::get($target, $key, $default);
 		if (is_array($value) && !empty($value)) {
 			return $value;
